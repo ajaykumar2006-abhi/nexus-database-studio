@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-03 14:17:31",
+  "environment": {
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "sqlite": "3.45.1",
+    "qt_platform": "offscreen",
+    "cpu_count": 2
+  },
+  "sample_database": {
+    "path": "<home>/.local/share/nexus-studio/sample-databases/nexus-sample-retail.db",
+    "size_mb": 0.21,
+    "tables": 5,
+    "rows": 3420,
+    "sha256_unchanged_after_benchmark": true
+  },
+  "startup": {
+    "bootstrap_to_window_shown_ms": 666.6,
+    "window_visible_after_benchmark": true,
+    "rss_after_start_mb": 164.3,
+    "peak_rss_after_full_workload_mb": 283.0
+  },
+  "schema": {
+    "introspection_ms": 3.235,
+    "table_preview_100_rows_ms": 0.697
+  },
+  "queries": {
+    "count rows": {
+      "guarded_median_ms": 0.447,
+      "guarded_min_ms": 0.433,
+      "guarded_max_ms": 0.463,
+      "direct_sqlite_median_ms": 0.304,
+      "guard_overhead_ms": 0.143
+    },
+    "join + aggregate": {
+      "guarded_median_ms": 1.014,
+      "guarded_min_ms": 0.952,
+      "guarded_max_ms": 1.472,
+      "direct_sqlite_median_ms": 0.884,
+      "guard_overhead_ms": 0.13
+    },
+    "top products": {
+      "guarded_median_ms": 1.229,
+      "guarded_min_ms": 1.185,
+      "guarded_max_ms": 1.288,
+      "direct_sqlite_median_ms": 1.045,
+      "guard_overhead_ms": 0.184
+    },
+    "window function": {
+      "guarded_median_ms": 1.704,
+      "guarded_min_ms": 1.573,
+      "guarded_max_ms": 1.783,
+      "direct_sqlite_median_ms": 1.502,
+      "guard_overhead_ms": 0.202
+    }
+  },
+  "validation_median_ms": 0.407,
+  "analytics": {
+    "rows_profiled": 900,
+    "profile_ms": 4.293,
+    "histogram_ms": 1.283,
+    "correlation_ms": 0.18
+  },
+  "exports": {
+    "csv_rows": 8,
+    "csv_ms": 0.187
+  },
+  "nl_assist_median_ms": 0.017,
+  "metadata_history_write_ms": 0.083,
+  "notes": [
+    "Measured in-process against the bundled sample database; no synthetic numbers.",
+    "Guarded timings include opening a fresh read-only connection for each query.",
+    "rss_after_start_mb is measured before any analytics engine is imported; the peak figure follows the full workload.",
+    "Headless Qt (offscreen) in a Linux container; Windows and macOS were not measured."
+  ]
+}

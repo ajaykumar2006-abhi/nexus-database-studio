@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-sql-studio"
+version = "1.0.0"
+description = "NEXUS — native desktop SQLite management and SQL intelligence studio"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "NEXUS Studio" }]
+dependencies = [
+    "PySide6>=6.6,<7",
+    "pandas>=2.1",
+    "reportlab>=4.0",
+    "sqlglot>=23.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-qt>=4.4", "coverage[toml]>=7.4", "ruff>=0.6", "pyinstaller>=6.6"]
+
+[project.scripts]
+nexus = "src.app:main"
+
+[tool.setuptools]
+packages = ["src", "src.core", "src.database", "src.security", "src.services", "src.ui", "src.ui.widgets", "src.ui.views"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::pandas.errors.Pandas4Warning",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["src/app.py", "src/services/benchmarks.py"]
+
+[tool.coverage.report]
+skip_empty = true
+precision = 1
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]

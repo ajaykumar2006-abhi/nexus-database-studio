@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="660" viewBox="0 0 980 660" font-family="Inter, Segoe UI, sans-serif">
+  <rect width="980" height="660" fill="#F7F5F0"/>
+  <text x="40" y="48" fill="#1C2440" font-size="24" font-weight="700">NEXUS architecture</text>
+  <text x="40" y="72" fill="#6B7280" font-size="13">PySide6 · SQLite · sqlglot · pandas · local-only</text>
+
+  <rect x="40" y="96" width="900" height="128" rx="8" fill="#FFFFFF" stroke="#DCD6C8"/>
+  <text x="60" y="122" fill="#6554C0" font-size="12" font-weight="700">PRESENTATION</text>
+  <rect x="60" y="136" width="186" height="70" rx="6" fill="#F3F0E9" stroke="#D8D1C2"/>
+  <text x="72" y="158" fill="#1C2440" font-size="12">MainWindow</text>
+  <text x="72" y="176" fill="#6B7280" font-size="10">nav · splitter · palette</text>
+  <rect x="262" y="136" width="250" height="70" rx="6" fill="#F3F0E9" stroke="#D8D1C2"/>
+  <text x="274" y="158" fill="#1C2440" font-size="12">8 screens</text>
+  <text x="274" y="176" fill="#6B7280" font-size="10">workspace · studio · schema · data · analytics</text>
+  <text x="274" y="192" fill="#6B7280" font-size="10">history · compare · settings</text>
+  <rect x="528" y="136" width="190" height="70" rx="6" fill="#F3F0E9" stroke="#D8D1C2"/>
+  <text x="540" y="158" fill="#1C2440" font-size="12">Widgets</text>
+  <text x="540" y="176" fill="#6B7280" font-size="10">SQL editor · results grid</text>
+  <text x="540" y="192" fill="#6B7280" font-size="10">schema tree · panels</text>
+  <rect x="734" y="136" width="186" height="70" rx="6" fill="#F3F0E9" stroke="#D8D1C2"/>
+  <text x="746" y="158" fill="#1C2440" font-size="12">AppContext</text>
+  <text x="746" y="176" fill="#6B7280" font-size="10">settings · workspaces</text>
+  <text x="746" y="192" fill="#6B7280" font-size="10">queries · assistant</text>
+
+  <path d="M490 224 L490 252" stroke="#6554C0" stroke-width="2" marker-end="url(#n)"/>
+  <defs><marker id="n" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#6554C0"/></marker></defs>
+  <text x="502" y="244" fill="#6B7280" font-size="11">service calls · queued signals</text>
+
+  <rect x="40" y="258" width="900" height="126" rx="8" fill="#FFFFFF" stroke="#DCD6C8"/>
+  <text x="60" y="284" fill="#6554C0" font-size="12" font-weight="700">SERVICES</text>
+  <rect x="60" y="298" width="162" height="68" rx="6" fill="#F3F0E9" stroke="#D8D1C2"/>
+  <text x="72" y="320" fill="#1C2440" font-size="12">QueryService</text>
+  <text x="72" y="338" fill="#6B7280" font-size="10">worker thread</text>
+  <rect x="238" y="298" width="150" height="68" rx="6" fill="#F3F0E9" stroke="#D8D1C2"/>
+  <text x="250" y="320" fill="#1C2440" font-size="12">Introspection</text>
+  <text x="250" y="338" fill="#6B7280" font-size="10">schema · previews</text>
+  <rect x="404" y="298" width="150" height="68" rx="6" fill="#F3F0E9" stroke="#D8D1C2"/>
+  <text x="416" y="320" fill="#1C2440" font-size="12">Analytics</text>
+  <text x="416" y="338" fill="#6B7280" font-size="10">pandas profile</text>
+  <rect x="570" y="298" width="170" height="68" rx="6" fill="#F3F0E9" stroke="#D8D1C2"/>
+  <text x="582" y="320" fill="#1C2440" font-size="12">Exports</text>
+  <text x="582" y="338" fill="#6B7280" font-size="10">CSV · JSON · XLSX · PDF</text>
+  <rect x="756" y="298" width="164" height="68" rx="6" fill="#F3F0E9" stroke="#D8D1C2"/>
+  <text x="768" y="320" fill="#1C2440" font-size="12">Comparison</text>
+  <text x="768" y="338" fill="#6B7280" font-size="10">schema drift · QA</text>
+
+  <path d="M490 384 L490 412" stroke="#6554C0" stroke-width="2" marker-end="url(#n)"/>
+  <text x="502" y="404" fill="#6B7280" font-size="11">every read-only statement</text>
+
+  <rect x="40" y="418" width="560" height="130" rx="8" fill="#FFF8EC" stroke="#C9A227"/>
+  <text x="60" y="444" fill="#8A6D0B" font-size="12" font-weight="700">SECURITY BOUNDARY · src/security/guard.py</text>
+  <text x="60" y="468" fill="#3B3A2E" font-size="11">1. validate file: regular · SQLite header · quick_check</text>
+  <text x="60" y="488" fill="#3B3A2E" font-size="11">2. URI mode=ro · query_only=ON · trusted_schema=OFF</text>
+  <text x="60" y="508" fill="#3B3A2E" font-size="11">3. deny-by-default authorizer (SELECT / READ / safe pragmas)</text>
+  <text x="60" y="528" fill="#3B3A2E" font-size="11">4. row cap · progress-handler timeout · cancellation</text>
+
+  <rect x="620" y="418" width="320" height="130" rx="8" fill="#FFFFFF" stroke="#DCD6C8"/>
+  <text x="640" y="444" fill="#6554C0" font-size="12" font-weight="700">USER DATABASES</text>
+  <text x="640" y="470" fill="#3B3A2E" font-size="11">opened read-only, never written</text>
+  <text x="640" y="490" fill="#3B3A2E" font-size="11">SHA-256 verified unchanged in tests</text>
+  <text x="640" y="514" fill="#6B7280" font-size="10">SQLite only — no PostgreSQL/MySQL</text>
+
+  <rect x="40" y="566" width="900" height="62" rx="8" fill="#FFFFFF" stroke="#DCD6C8"/>
+  <text x="60" y="590" fill="#6554C0" font-size="12" font-weight="700">LOCAL METADATA</text>
+  <text x="60" y="612" fill="#3B3A2E" font-size="11">settings.json · metadata SQLite (history, saved queries) · logs · exports — per-user data directory, no network calls</text>
+</svg>
